@@ -9,7 +9,7 @@ from y_py import YDoc, apply_update, encode_state_as_update
 from backend.helpers.oauth2 import SECRET_KEY, get_current_user
 from backend.helpers.utils import check_ObjectId, generate_room_id
 from backend.db.db import get_db
-from backend.helpers.utils import run_code, language_display
+from backend.helpers.utils import run_code, language_data
 from backend.core.config import settings
 
 router = APIRouter()
@@ -374,4 +374,4 @@ async def create_room(user: dict = Depends(get_current_user), db = Depends(get_d
 
 @router.get("/get-language-data")
 async def get_language_data():
-    return JSONResponse(content=language_display, status_code=200)
+    return JSONResponse(content=language_data, status_code=200)

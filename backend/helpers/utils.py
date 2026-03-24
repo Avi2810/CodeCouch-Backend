@@ -4,29 +4,53 @@ from backend.core.config import settings
 from bson import ObjectId
 
 language_data = {
-    "python": {"language": "python", "extension": "py"},
-    "java": {"language": "java", "extension": "java"},
-    "javascript": {"language": "javascript", "extension": "js"},
-    "cpp": {"language": "cpp", "extension": "cpp"},
-    "c": {"language": "c", "extension": "c"},
-    "shell": {"language": "sh", "extension": "sh"}
+    # Programming Languages
+    "python": {"display": "Python (3.12)", "monaco": "python", "extension": "py"},
+    "python2": {"display": "Python (2.7)", "monaco": "python", "extension": "py"},
+    "java": {"display": "Java", "monaco": "java", "extension": "java"},
+    "c": {"display": "C", "monaco": "c", "extension": "c"},
+    "cpp": {"display": "C++", "monaco": "cpp", "extension": "cpp"},
+    "javascript": {"display": "JavaScript", "monaco": "javascript", "extension": "js"},
+    "typescript": {"display": "TypeScript", "monaco": "typescript", "extension": "ts"},
+    "groovy": {"display": "Groovy", "monaco": "java", "extension": "groovy"},
+    "lua": {"display": "Lua", "monaco": "lua", "extension": "lua"},
+    "erlang": {"display": "Erlang", "monaco": "javascript", "extension": "erl"},
+    "assembly": {"display": "Assembly", "monaco": "cpp", "extension": "asm"},
+    "php": {"display": "PHP", "monaco": "php", "extension": "php"},
+    "csharp": {"display": "C#", "monaco": "csharp", "extension": "cs"},
+    "perl": {"display": "Perl", "monaco": "perl", "extension": "pl"},
+    "ruby": {"display": "Ruby", "monaco": "ruby", "extension": "rb"},
+    "go": {"display": "Go", "monaco": "go", "extension": "go"},
+    "r": {"display": "R", "monaco": "r", "extension": "r"},
+    "vb": {"display": "Visual Basic(VB.net)", "monaco": "vb", "extension": "vb"},
+    "bash": {"display": "Bash", "monaco": "shell", "extension": "sh"},
+    "kotlin": {"display": "Kotlin", "monaco": "kotlin", "extension": "kt"},
+    "rust": {"display": "Rust", "monaco": "rust", "extension": "rs"},
+    "swift": {"display": "Swift", "monaco": "swift", "extension": "swift"},
+    "scala": {"display": "Scala", "monaco": "scala", "extension": "scala"},
+    "objectivec": {"display": "Objective-C", "monaco": "objective-c", "extension": "m"},
+    "coffeescript": {"display": "CoffeeScript", "monaco": "coffeescript", "extension": "coffee"},
+    "julia": {"display": "Julia", "monaco": "julia", "extension": "jl"},
+
+    # Database Languages
+    "mysql": {"display": "MySQL", "monaco": "mysql", "extension": "sql"},
+    "postgresql": {"display": "PostgreSQL", "monaco": "pgsql", "extension": "sql"},
+    "sqlserver": {"display": "MS SQL", "monaco": "mysql", "extension": "sql"},
+    "oracle": {"display": "Oracle", "monaco": "sql", "extension": "sql"},
+    "mariadb": {"display": "MariaDB", "monaco": "sql", "extension": "sql"},
+    "mongodb": {"display": "MongoDB", "monaco": "javascript", "extension": "js"},
+    "redis": {"display": "Redis", "monaco": "redis", "extension": "redis"},
+    
 }
 
-language_display = {
-    "python": "Python (3.12)",
-    "java": "Java",
-    "javascript": "JavaScript",
-    "cpp": "C++",
-    "c": "C",
-    "shell": "Bash"
-}
+
 
 def get_payload(code, language, stdin):
     if language not in language_data:
         raise Exception("Language not supported")
     return {
         "properties": {
-            "language": language_data[language]["language"],
+            "language": language,
             "files": [
                 {
                     "name": f"main.{language_data[language]['extension']}",
